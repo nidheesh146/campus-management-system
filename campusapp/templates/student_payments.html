@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>teac Dashboard | Campus Management</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <style>
+    body {
+      background: #e3f2fd;
+    }
+    .dashboard-card {
+      border: none;
+      border-radius: 1rem;
+      box-shadow: 0 2px 12px rgba(0,0,0,0.06);
+      background: #fff;
+      transition: box-shadow 0.2s;
+    }
+    .dashboard-card:hover {
+      box-shadow: 0 4px 24px rgba(0,0,0,0.10);
+    }
+    .dashboard-header {
+      background: #90caf9;
+      border-radius: 1rem 1rem 0 0;
+      padding: 2rem 1rem 1rem 1rem;
+      color: #1565c0;
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+  <nav class="navbar navbar-expand-lg navbar-light bg-primary bg-opacity-75 mb-0">
+    <div class="container-fluid">
+      <button class="btn btn-outline-dark me-2 d-lg-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#sidebar" aria-controls="sidebar">
+        <i class="bi bi-list"></i>
+      </button>
+      <a class="navbar-brand fw-bold text-white" href="#">Student Dashboard</a>
+      <div class="ms-auto">
+        <a href="{% url 'login' %}" class="btn btn-outline-light btn-sm">Logout</a>
+      </div>
+    </div>
+  </nav>
+
+
+<div class="offcanvas offcanvas-start bg-white min-vh-100" tabindex="-1" id="sidebar" aria-labelledby="sidebarLabel">
+  <div class="offcanvas-header">
+    <h5 class="offcanvas-title" id="sidebarLabel">Menu</h5>
+    <button type="button" class="btn-close text-reset" data-bs-dismiss="offcanvas"></button>
+  </div>
+  <div class="offcanvas-body p-0 d-flex flex-column h-100">
+     <ul class="nav flex-column mb-auto">
+        <li class="nav-item mb-2">
+          <a class="nav-link active" href="{% url 'dashboard_student' %}"><i class="bi bi-speedometer2 me-2"></i>Dashboard</a>
+        </li>
+        <li class="nav-item mb-2">
+          <a class="nav-link" href="{% url 'student_payments' %}"><i class="bi bi-people me-2"></i>Pay Fee/Fine</a>
+        </li>
+      <li class="nav-item">
+        <a class="nav-link" href="{% url 'reset_password_student' %}"><i class="bi bi-person-badge me-2"></i>Reset Password</a>
+      </li>
+       
+      </ul>
+    <div class="mt-auto p-3 text-center small text-muted">
+      &copy; 2025 CampusManage.
+    </div>
+  </div>
+</div>
+
+<div class="container-fluid">
+  <div class="row">
+
+    <nav class="col-lg-2 d-none d-lg-flex flex-column bg-white sidebar py-4 border-end min-vh-100">
+      <ul class="nav flex-column mb-auto">
+        <li class="nav-item mb-2">
+          <a class="nav-link active" href="{% url 'dashboard_student' %}"><i class="bi bi-speedometer2 me-2"></i>Dashboard</a>
+        </li>
+        <li class="nav-item mb-2">
+          <a class="nav-link" href="{% url 'student_payments' %}"><i class="bi bi-people me-2"></i>Pay Fee/Fine</a>
+        </li>
+      <li class="nav-item">
+        <a class="nav-link" href="{% url 'reset_password_student' %}"><i class="bi bi-person-badge me-2"></i>Reset Password</a>
+      </li>
+       
+      </ul>
+      
+    </nav>
+  
+      <main class="col-lg-10 ms-auto px-4 py-4">
+             <div class="container my-5">
+          <h2 class="mb-4 text-dark">Pay Fees & Fines</h2>
+          {% if messages %}
+            {% for message in messages %}
+              <div class="alert alert-success">{{ message }}</div>
+            {% endfor %}
+          {% endif %}
+          <form method="post" class="row g-3 mb-4">
+            {% csrf_token %}
+            <div class="col-md-6">
+              <select class="form-select" name="fee_fine" required>
+                <option value="">Select Fee/Fine</option>
+                {% for fee in fees_fines %}
+                  <option value="{{ fee.id }}">{{ fee.category }} - {{ fee.description }} (₹{{ fee.amount }})</option>
+                {% endfor %}
+              </select>
+            </div>
+            <div class="col-md-2">
+              <button type="submit" class="btn btn-primary w-100">Pay</button>
+            </div>
+          </form>
+          <h4 class="mt-5">Your Payments</h4>
+          <div class="table-responsive">
+          <table class="table table-bordered">
+            <thead>
+              <tr>
+                <th>Date</th>
+                <th>Category</th>
+                <th>Description</th>
+                <th>Amount</th>
+                <th>Status</th>
+              </tr>
+            </thead>
+            <tbody>
+              {% for payment in payments %}
+              <tr>
+                <td>{{ payment.paid_on|date:"Y-m-d H:i" }}</td>
+                <td>{{ payment.fee_fine.category }}</td>
+                <td>{{ payment.fee_fine.description }}</td>
+                <td>{{ payment.amount }}</td>
+                <td>{{ payment.status }}</td>
+              </tr>
+              {% empty %}
+              <tr>
+                <td colspan="5" class="text-center">No payments yet.</td>
+              </tr>
+              {% endfor %}
+            </tbody>
+          </table>
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css">
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

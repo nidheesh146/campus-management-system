@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Campus Management System</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <style>
+    body {
+      background: #f5f7fa;
+    }
+    .hero {
+      background: url('https://images.unsplash.com/photo-1503676382389-4809596d5290?auto=format&fit=crop&w=1500&q=80') center/cover no-repeat;
+      color: white;
+      padding: 100px 0;
+      position: relative;
+    }
+    .hero::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: rgba(0,0,0,0.5);
+    }
+    .hero-content {
+      position: relative;
+      z-index: 1;
+    }
+    .feature-icon {
+      font-size: 2.5rem;
+      color: #d63535;
+    }
+    .footer {
+      background: #222;
+      color: #fff;
+      padding: 30px 0;
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+
+  <nav class="navbar navbar-expand-lg navbar-dark bg-danger">
+    <div class="container">
+      <a class="navbar-brand fw-bold" href="#">CampusManager</a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navbarNav">
+        <ul class="navbar-nav ms-auto">
+          <li class="nav-item"><a class="nav-link fw-bold" href="{% url 'login' %}">Login</a></li>
+          <li class="nav-item"><a class="nav-link fw-bold" href="#">Features</a></li>
+          <li class="nav-item"><a class="nav-link fw-bold" href="#">Contact</a></li>
+          <li class="nav-item"><a class="nav-link btn btn-light text-danger ms-2" href="{% url 'login' %}">Login</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+ 
+  <section class="hero d-flex align-items-center">
+    <div class="container hero-content text-center">
+      <h1 class="display-4 fw-bold">Welcome to Campus Management System</h1>
+      <p class="lead mb-4">Manage students, teachers, courses, and more with ease and efficiency.</p>
+      <a href="{% url 'login' %}" class="btn btn-lg btn-light text-danger fw-bold shadow">Get Started</a>
+    </div>
+  </section>
+
+  <section class="py-5">
+    <div class="container">
+      <h2 class="text-center mb-5 fw-bold">Features</h2>
+      <div class="row g-4">
+        <div class="col-md-3 text-center">
+          <div class="feature-icon mb-3">
+            <i class="bi bi-people"></i>
+          </div>
+          <h5>Student Management</h5>
+          <p>Track student records, attendance, and performance with ease.</p>
+        </div>
+        <div class="col-md-3 text-center">
+          <div class="feature-icon mb-3">
+            <i class="bi bi-person-badge"></i>
+          </div>
+          <h5>Teacher Portal</h5>
+          <p>Empower teachers with tools for scheduling, grading, and communication.</p>
+        </div>
+        <div class="col-md-3 text-center">
+          <div class="feature-icon mb-3">
+            <i class="bi bi-journal-bookmark"></i>
+          </div>
+          <h5>Course Management</h5>
+          <p>Organize courses, timetables, and resources efficiently.</p>
+        </div>
+        <div class="col-md-3 text-center">
+          <div class="feature-icon mb-3">
+            <i class="bi bi-cash-coin"></i>
+          </div>
+          <h5>Finance & Fees</h5>
+          <p>Handle fee payments, invoices, and financial reports securely.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+
+  <section class="container my-5">
+  <h2 class="text-center mb-4 fw-bold text-danger">Campus At a Glance</h2>
+  <div class="row text-center">
+    <div class="col-6 col-md-2 mb-4 mb-md-0">
+      <div class="display-5 fw-bold text-danger">1200+</div>
+      <div class="fw-semibold">Students</div>
+    </div>
+    <div class="col-6 col-md-2 mb-4 mb-md-0">
+      <div class="display-5 fw-bold text-danger">300+</div>
+      <div class="fw-semibold">Teachers</div>
+    </div>
+    <div class="col-6 col-md-2 mb-4 mb-md-0">
+      <div class="display-5 fw-bold text-danger">25+</div>
+      <div class="fw-semibold">Departments</div>
+    </div>
+    <div class="col-6 col-md-3 mb-4 mb-md-0">
+      <div class="display-5 fw-bold text-danger">3000+</div>
+      <div class="fw-semibold">Courses</div>
+    </div>
+    <div class="col-12 col-md-3">
+      <div class="display-5 fw-bold text-danger">400+</div>
+      <div class="fw-semibold">Classrooms</div>
+    </div>
+  </div>
+</section>
+
+
+
+
+
+
+<section class="container my-5">
+  <div class="row align-items-center">
+    <div class="col-md-6 mb-4 mb-md-0">
+      <h2 class="fw-bold text-danger mb-3">About Campus Management System</h2>
+      <p>
+        Campus Management System is a comprehensive platform designed to streamline and digitize all aspects of campus administration. From student enrollment and attendance to faculty management and finance, our system empowers institutions to operate efficiently and transparently. Join us in transforming education management for a smarter, connected future.
+      </p>
+    </div>
+    <div class="col-md-6 text-center">
+    <img src="https://images.unsplash.com/photo-1513258496099-48168024aec0?auto=format&fit=crop&w=600&q=80" alt="Students" class="img-fluid rounded shadow">    </div>
+  </div>
+</section>
+ 
+
+
+  <section class="container my-5">
+    <h2 class="text-center mb-4 text-dark fw-bold">Key Features</h2>
+    <div class="row g-4">
+      <div class="col-md-4">
+        
+        <div class="card feature-card p-3">
+               <div class="feature-icon mb-3">
+            <i class="bi bi-people"></i>
+          </div>
+          <h5>Student Management</h5>
+          <p>Enroll, update, and monitor student records in one place.</p>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="card feature-card p-3">
+               <div class="feature-icon mb-3">
+            <i class="bi bi-cash-coin"></i>
+          </div>
+          <h5>Faculty Dashboard</h5>
+          <p>Give teachers access to manage attendance, grades, and schedules.</p>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="card feature-card p-3">
+               <div class="feature-icon mb-3">
+            <i class="bi bi-journal-bookmark"></i>
+          </div>
+          <h5>Events & Notices</h5>
+          <p>Publish news, events, and alerts to everyone on campus.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+
+
+
+
+
+<section class="container my-5">
+  <h2 class="text-center mb-4 fw-bold text-danger">What Our Users Say</h2>
+  <div class="row g-4">
+    <div class="col-md-4">
+      <div class="card p-3 shadow-sm">
+        <p>"CampusManager made our admissions and attendance process seamless!"</p>
+        <div class="fw-bold text-danger">- Principal, ABC College</div>
+      </div>
+    </div>
+    <div class="col-md-4">
+      <div class="card p-3 shadow-sm">
+        <p>"I can now track my students' progress and communicate with parents easily."</p>
+        <div class="fw-bold text-danger">- Mrs. Sharma, Teacher</div>
+      </div>
+    </div>
+    <div class="col-md-4">
+      <div class="card p-3 shadow-sm">
+        <p>"Fee management and reporting are so much easier now!"</p>
+        <div class="fw-bold text-danger">- Mr. Kumar, Accountant</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<section class="container my-5 text-center">
+  <div class="glass p-4">
+    <h3 class="fw-bold mb-3">Ready to Transform Your Campus?</h3>
+    <p>Contact us today for a free demo or to learn more about our solutions.</p>
+    <a href="#" class="btn btn-danger btn-lg">Request a Demo</a>
+  </div>
+</section>
+
+
+
+
+<section class="container my-5">
+  <h2 class="text-center mb-4 fw-bold text-danger">Frequently Asked Questions</h2>
+  <div class="accordion" id="faqAccordion">
+    <div class="accordion-item">
+      <h2 class="accordion-header" id="faq1">
+        <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#collapse1">
+          Is CampusManage suitable for all types of institutions?
+        </button>
+      </h2>
+      <div id="collapse1" class="accordion-collapse collapse show" data-bs-parent="#faqAccordion">
+        <div class="accordion-body">
+          Yes, our system is flexible and can be customized for schools, colleges, and universities.
+        </div>
+      </div>
+    </div>
+    <div class="accordion-item">
+      <h2 class="accordion-header" id="faq2">
+        <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapse2">
+          Can I access the system on mobile devices?
+        </button>
+      </h2>
+      <div id="collapse2" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+        <div class="accordion-body">
+          Absolutely! CampusManage is fully responsive and works on all devices.
+        </div>
+      </div>
+    </div>
+   </div>
+</section>
+
+  <section class="container my-5 text-center">
+    <div class="glass">
+      <h3>Ready to Digitize Your Campus?</h3>
+      <p>Join hundreds of institutions already using CampusMS.</p>
+      <a href="#" class="btn btn-danger">Contact Us</a>
+    </div>
+  </section>
+
+
+
+
+
+
+<section class="container my-5">
+  <div class="row justify-content-center">
+    <div class="col-md-8 col-lg-6">
+      <div class="card p-4 shadow-sm border-0">
+        <h4 class="mb-3 text-center text-danger fw-bold">Subscribe to Our Newsletter</h4>
+        <form id="newsletterForm">
+          <div class="input-group mb-3">
+            <input type="email" class="form-control" id="newsletterEmail" placeholder="Enter your email" required>
+            <button class="btn btn-danger" type="submit">Subscribe</button>
+          </div>
+          <div id="newsletterMsg" class="text-center small"></div>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+
+<footer class="footer">
+  <div class="container">
+    <div class="row align-items-center">
+      <!-- Places List -->
+      <div class="col-md-3 text-start mb-3 mb-md-0">
+        <h6 class="text-uppercase text-light fw-bold mb-2">Our Locations</h6>
+        <ul class="list-unstyled mb-0">
+          <li class="mb-1 text-light">Palakkad</li>
+          <li class="mb-1 text-light">Thrissur</li>
+          <li class="mb-1 text-light">Kochi</li>
+          <li class="mb-1 text-light">Coimbatore</li>
+          <li class="mb-1 text-light">Bangalore</li>
+        </ul>
+      </div>
+      <!-- Social Icons -->
+      <div class="col-md-6 text-center mb-3 mb-md-0">
+        <div>
+          <a href="#" target="_blank" class="text-light me-3 fs-4"><i class="bi bi-facebook"></i></a>
+          <a href="#" target="_blank" class="text-light me-3 fs-4"><i class="bi bi-twitter"></i></a>
+          <a href="#" target="_blank" class="text-light me-3 fs-4"><i class="bi bi-instagram"></i></a>
+          <a href="#" target="_blank" class="text-light me-3 fs-4"><i class="bi bi-linkedin"></i></a>
+        </div>
+      </div>
+      <!-- Copyright -->
+      <div class="col-md-3 text-md-end text-center">
+        <p class="mb-0">&copy; 2025 CampusManage. All rights reserved.</p>
+      </div>
+    </div>
+  </div>
+</footer>
+
+ 
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css">
+  <script>
+    // Example JS: Smooth scroll for nav links (optional)
+    document.querySelectorAll('a.nav-link').forEach(link => {
+      link.addEventListener('click', function(e) {
+        const href = this.getAttribute('href');
+        if (href.startsWith('#')) {
+          e.preventDefault();
+          document.querySelector(href).scrollIntoView({behavior: 'smooth'});
+        }
+      });
+    });
+  </script>
+</body>
+</html>
+
+
+
+

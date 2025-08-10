@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Campus Registration</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <style>
+    body, html {
+      height: 100%;
+      margin: 0;
+      background: url('https://cdn.pixabay.com/photo/2021/08/11/02/30/university-6537164_1280.jpg') no-repeat center center fixed;
+      background-size: cover;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    .register-box {
+      background: rgba(255, 255, 255, 0.1);
+      border-radius: 16px;
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      padding: 40px;
+      color: white;
+      box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      width: 100%;
+      max-width: 500px;
+    }
+
+    .form-control {
+      background-color: rgba(255, 255, 255, 0.2);
+      border: none;
+      color: white;
+    }
+
+    .form-control::placeholder {
+      color: rgba(255, 255, 255, 0.7);
+    }
+
+    .form-control:focus {
+      background-color: rgba(255, 255, 255, 0.3);
+      color: white;
+    }
+
+    .btn-custom {
+      background-color: #e73838;
+      border: none;
+    }
+
+    .btn-custom:hover {
+      background-color: #e1e1e1;
+    }
+
+    .invalid-feedback {
+      color: #ee2a2a;
+    }
+  </style>
+</head>
+<body>
+   <nav class="navbar navbar-expand-lg navbar-dark bg-danger">
+    <div class="container">
+      <a class="navbar-brand fw-bold" href="{% url 'index' %}">CampusManager</a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navbarNav">
+        <ul class="navbar-nav ms-auto">
+          <li class="nav-item"><a class="nav-link fw-bold" href="{% url 'login' %}">Login</a></li>
+          <li class="nav-item"><a class="nav-link fw-bold" href="#">Features</a></li>
+          <li class="nav-item"><a class="nav-link fw-bold" href="#">Contact</a></li>
+          <li class="nav-item"><a class="nav-link btn btn-light text-danger ms-2" href="{% url 'login' %}">Login</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+  <div class="container d-flex justify-content-center align-items-center" style="height: 100%;">
+    <div class="register-box">
+      <h2 class="text-center mb-4">Student Registration</h2>
+      <form id="registerForm" novalidate method="post">
+        {% csrf_token %}
+        <div class="row mb-3">
+          <div class="col">
+            <input type="text" class="form-control" placeholder="First Name" name="first_name" required>
+          </div>
+          <div class="col">
+            <input type="text" class="form-control" placeholder="Last Name" name="last_name" required>
+          </div>
+        </div>
+
+         <div class="mb-3">
+          <select class="form-control" name="department" required>
+            <option style="color: black;" value="">Select Department</option>
+            {% for dept in departments %}
+              <option style="color: black;" value="{{ dept.id }}">{{ dept.name }}</option>
+            {% endfor %}
+          </select>
+          <div class="invalid-feedback">
+            Please select a department.
+          </div>
+        </div>
+        <div class="mb-3">
+          <input type="text" class="form-control" placeholder="Username" name="username" required>
+        
+        </div>
+               <div class="mb-3">
+          <input type="email" class="form-control" placeholder="Email" name="email" required>
+          <div class="invalid-feedback">
+            Please enter a valid email address.
+          </div>
+        </div>
+        <div class="mb-3">
+        <input type="tel" class="form-control" placeholder="Phone Number" name="phone_number" required>            <div class="invalid-feedback">
+            Please enter a 10 digit phone number.
+          </div>
+        </div>
+        <br>
+        <div class="d-grid">
+          <button type="submit" class="btn btn-custom text-white">Register</button>
+        </div>
+        <div class="text-center mt-3">
+            <p>Already a member</p><a style="color: aqua;" href="{% url 'login' %}">Login</a>
+        </div>
+      </form>
+    </div>
+  </div>
+
+<script>
+const form = document.getElementById('registerForm');
+const inputs = form.querySelectorAll('input');
+
+inputs.forEach(input => {
+  input.addEventListener('input', () => validateField(input));
+  input.addEventListener('blur', () => validateField(input));
+});
+
+function validateField(input) {
+  const val = input.value.trim();
+  const type = input.type;
+  input.classList.remove('is-invalid');
+
+  if (!val) {
+    input.classList.add('is-invalid');
+    return false;
+  }
+  if (type === 'email' && !validateEmail(val)) {
+    input.classList.add('is-invalid');
+    return false;
+  }
+  if (type === 'tel' && !validatePhone(val)) {
+    input.classList.add('is-invalid');
+    return false;
+  }
+  return true;
+}
+
+function validateEmail(email) {
+  const re = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+  return re.test(email.toLowerCase());
+}
+
+function validatePhone(phone) {
+  const re = /^\d{10}$/;
+  return re.test(phone);
+}
+</script>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
